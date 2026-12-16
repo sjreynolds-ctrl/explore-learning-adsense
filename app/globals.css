@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Colour tokens. Components use these by role (bg-surface, text-muted…),
+   so light/dark values are swapped in one place. */
+:root {
+  --page: #f6f6f4;
+  --surface: #fcfcfb;
+  --line: #e4e3df;
+  --ink: #0b0b0b;
+  --muted: #52514e;
+  --series: #2a78d6; /* bar colour */
+  --track: #eeede9; /* empty part of a bar row */
+  --active: #1f7a3f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111110;
+    --surface: #1a1a19;
+    --line: #2e2e2c;
+    --ink: #f0efec;
+    --muted: #c3c2b7;
+    --series: #3987e5;
+    --track: #242422;
+    --active: #5fc27e;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-series: var(--series);
+  --color-track: var(--track);
+  --color-active: var(--active);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}

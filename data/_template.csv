@@ -1,0 +1,2 @@
+ad_id,advertiser,launch_date,end_date,status,format,angle,primary_text,headline,cta,platforms,variant_count,eu_total_reach,landing_page,creative,source,ad_url
+1234567890123456,Example Brand,2026-09-01,,Active,video,Social proof,Primary text shown above the ad.,Headline under the image,Learn more,Facebook;Instagram,1,,https://example.com/landing,,meta,

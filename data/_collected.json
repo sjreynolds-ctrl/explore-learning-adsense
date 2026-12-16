@@ -1,0 +1,11 @@
+{
+  "_note": "The date each CSV was collected from the ad library. Ads still Active then are counted up to this date, not up to the build date, because we don't know whether they kept running afterwards. Update a date whenever you re-collect that file.",
+  "explorelearning-google": "2026-12-15",
+  "kumon-google": "2026-12-15",
+  "atomlearning-google": "2026-12-15",
+  "mytutor-google": "2026-12-15",
+  "explorelearning": "2026-12-16",
+  "kumon": "2026-12-16",
+  "mytutor": "2026-12-16",
+  "explorelearning-tiktok": "2026-12-16"
+}
