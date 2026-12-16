@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getAds, getBrands, getComparisons, getSplits } from "@/lib/ads-source";
 import { BrandNav } from "@/components/BrandNav";
 import { Card } from "@/components/Card";
+import { BrandLogo } from "@/components/BrandLogo";
 import { COMPETITORS_REVIEW } from "@/lib/reviews";
 import type { Ad, Brand } from "@/lib/types";
 
@@ -105,7 +106,7 @@ export default async function CompetitorsPage() {
 
   const cell = (s: ReturnType<typeof channelStats>, slug: string | undefined) =>
     s && slug ? (
-      <Link href={`/${slug}`} className="text-series underline-offset-2 hover:underline">
+      <Link href={`/${slug}`} className="font-semibold text-series underline-offset-2 hover:underline">
         {s.live} live of {s.total}
       </Link>
     ) : (
@@ -120,7 +121,7 @@ export default async function CompetitorsPage() {
           <p className="text-sm text-muted">
             Google Ads Transparency Centre, Meta Ad Library and TikTok Commercial Content Library (UK)
           </p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">{COMPETITORS_REVIEW.label}</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{COMPETITORS_REVIEW.label}</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted">
             Explore Learning next to four brands selling tutoring to the same UK parents, and what each runs in paid
             media over the last 90 days. Each competitor with ads has its own tabs.
@@ -152,9 +153,14 @@ export default async function CompetitorsPage() {
                 ),
                 <tr key={r.advertiser} className="border-b border-line align-top last:border-0">
                   <td className="py-2 pr-4">
-                    <span className="font-medium">{r.advertiser}</span>
-                    <span className="block text-xs text-muted">
-                      {r.site} · {r.role}
+                    <span className="flex items-start gap-2.5">
+                      <BrandLogo advertiser={r.advertiser} size={28} className="mt-0.5" />
+                      <span>
+                        <span className="font-bold">{r.advertiser}</span>
+                        <span className="block text-xs text-muted">
+                          {r.site} · {r.role}
+                        </span>
+                      </span>
                     </span>
                   </td>
                   <td className="py-2 pr-4">{cell(r.gs, r.g?.slug)}</td>
@@ -174,8 +180,13 @@ export default async function CompetitorsPage() {
               {NO_ADS.map((n) => (
                 <tr key={n.name} className="border-b border-line align-top last:border-0">
                   <td className="py-2 pr-4">
-                    <span className="font-medium">{n.name}</span>
-                    <span className="block text-xs text-muted">{n.site}</span>
+                    <span className="flex items-start gap-2.5">
+                      <BrandLogo advertiser={n.name} size={28} className="mt-0.5" />
+                      <span>
+                        <span className="font-bold">{n.name}</span>
+                        <span className="block text-xs text-muted">{n.site}</span>
+                      </span>
+                    </span>
                   </td>
                   <td className="py-2 pr-4 text-muted" colSpan={5}>
                     {n.note}

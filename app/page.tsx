@@ -68,7 +68,7 @@ export default async function HomePage() {
       <header className="space-y-4">
         <div>
           <p className="text-sm text-muted">Google, Meta and TikTok ad libraries (UK) · 16 Sep – 15 Dec 2026</p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">Explore Learning paid ads review</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Explore Learning paid ads review</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted">
             An outside-in view of Explore Learning&apos;s ads on Google, Meta and TikTok over the last 90 days, next to
             Kumon, Atom Learning, MyTutor and Third Space Learning, built from the public ad libraries. Those libraries don&apos;t show spend or results. Pick a tab to see the
@@ -86,8 +86,8 @@ export default async function HomePage() {
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
         {tiles.map((t) => (
           <Card key={t.label}>
-            <p className="text-sm text-muted">{t.label}</p>
-            <p className="mt-1 text-xl font-semibold">{t.value}</p>
+            <p className="text-sm font-semibold text-muted">{t.label}</p>
+            <p className="mt-1 text-xl font-extrabold text-series">{t.value}</p>
             <p className="mt-2 text-sm text-muted">{t.note}</p>
           </Card>
         ))}

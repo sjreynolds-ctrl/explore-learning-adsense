@@ -80,7 +80,7 @@ export default async function PartnershipsPage({ params }: Props) {
           <p className="text-sm text-muted">
             Meta Ad Library · collected {shortDate(to, true)}; live ads counted to that date
           </p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">{current.name}</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{current.name}</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted">
             All {ads.length} UK Meta ads from the {advertiser} account: {own.length} run from {advertiser}&apos;s own
             page and {partner.length} ({share}%) partnership ads run through {creators.length} creators&apos;

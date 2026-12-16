@@ -51,7 +51,7 @@ export default async function ComparePage({ params }: Props) {
           <p className="text-sm text-muted">
             {libraries} · collected {shortDate(to, true)}; live ads counted to that date
           </p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">{current.name}</h1>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">{current.name}</h1>
           <p className="mt-2 max-w-3xl text-sm text-muted">
             UK ads shown since {shortDate(since, true)}: {counts}. Each library lists ads shown in that period
             however long ago they launched, so rows about new ads (last {WINDOW_DAYS} days) are the like-for-like

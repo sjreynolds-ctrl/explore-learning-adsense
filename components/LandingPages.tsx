@@ -1,7 +1,11 @@
+"use client";
+// "use client" because the "Show more" buttons react to clicks.
 import { capitalize, type LandingPageStat } from "@/lib/analysis";
+import { useShowMore } from "./ShowMore";
 
 // Where the brand's ads send people, grouped by page (tracking parameters removed).
 export function LandingPages({ pages }: { pages: LandingPageStat[] }) {
+  const { shown, controls } = useShowMore(pages.length, 6, 10);
   if (pages.length === 0) {
     return <p className="text-sm text-muted">No landing pages recorded yet.</p>;
   }
@@ -19,14 +23,14 @@ export function LandingPages({ pages }: { pages: LandingPageStat[] }) {
           </tr>
         </thead>
         <tbody>
-          {pages.map((p) => (
+          {pages.slice(0, shown).map((p) => (
             <tr key={p.page} className="border-b border-line last:border-0 align-top">
               <td className="max-w-xs py-3 pl-4 pr-3 sm:pl-0">
                 <a
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-all font-medium text-series underline-offset-2 hover:underline"
+                  className="break-all font-semibold text-series underline-offset-2 hover:underline"
                 >
                   {p.page}
                 </a>
@@ -45,6 +49,7 @@ export function LandingPages({ pages }: { pages: LandingPageStat[] }) {
           ))}
         </tbody>
       </table>
+      <div className="px-4 sm:px-0">{controls}</div>
     </div>
   );
 }

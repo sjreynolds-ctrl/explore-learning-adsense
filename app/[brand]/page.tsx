@@ -26,6 +26,7 @@ import { InsightsPanel } from "@/components/InsightsPanel";
 import { LandingPages } from "@/components/LandingPages";
 import { LongestRunning } from "@/components/LongestRunning";
 import { SummaryTiles } from "@/components/SummaryTiles";
+import { BrandLogo } from "@/components/BrandLogo";
 
 type Props = { params: Promise<{ brand: string }> };
 
@@ -74,7 +75,10 @@ export default async function BrandPage({ params }: Props) {
               shownSince &&
               ` · UK ads shown since ${shortDate(shownSince, true)}, days run from first to last shown`}
           </p>
-          <h1 className="text-2xl font-semibold sm:text-3xl">{current.name}</h1>
+          <h1 className="mt-1 flex items-center gap-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <BrandLogo advertiser={current.advertiser} size={36} />
+            {current.name}
+          </h1>
           {note && <p className="mt-2 max-w-3xl text-sm text-muted">{note}</p>}
         </div>
       </header>

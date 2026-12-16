@@ -1,25 +1,26 @@
 "use client";
-// "use client" because the "Show all" button reacts to clicks.
-import { useState } from "react";
+// "use client" because the "Show more" buttons react to clicks.
 import { adLibraryUrl, capitalize, type CreativeStat } from "@/lib/analysis";
 import { AdThumb } from "./AdThumb";
+import { useShowMore } from "./ShowMore";
 
-const INITIAL = 15;
+const INITIAL = 10;
+const STEP = 10;
 
 // Every distinct creative, longest-running first, with how many ads used it.
 export function CreativesGrid({ items }: { items: CreativeStat[] }) {
-  const [showAll, setShowAll] = useState(false);
+  const { shown, controls } = useShowMore(items.length, INITIAL, STEP);
   if (items.length === 0) return <p className="text-sm text-muted">No ad images saved yet.</p>;
 
-  const visible = showAll ? items : items.slice(0, INITIAL);
+  const visible = items.slice(0, shown);
   return (
     <div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {visible.map((c) => (
           <li key={c.key}>
             <a href={adLibraryUrl(c.example)} target="_blank" rel="noopener noreferrer" className="group block">
-              <AdThumb ad={c.example} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-[4/5] group-hover:opacity-90" />
-              <p className="mt-2 text-sm font-medium">
+              <AdThumb ad={c.example} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" className="aspect-[4/5] ring-1 ring-line transition group-hover:ring-2 group-hover:ring-series" />
+              <p className="mt-2 text-sm font-bold">
                 {capitalize(c.example.format)} · {c.longestDays} day{c.longestDays === 1 ? "" : "s"}
               </p>
               <p className="text-xs text-muted">{c.angles.join(", ")}</p>
@@ -31,14 +32,7 @@ export function CreativesGrid({ items }: { items: CreativeStat[] }) {
           </li>
         ))}
       </ul>
-      {items.length > INITIAL && (
-        <button
-          onClick={() => setShowAll(!showAll)}
-          className="mt-4 text-sm text-series underline-offset-2 hover:underline"
-        >
-          {showAll ? "Show fewer" : `Show all ${items.length} creatives`}
-        </button>
-      )}
+      {controls}
     </div>
   );
 }

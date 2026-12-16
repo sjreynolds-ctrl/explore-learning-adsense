@@ -1,29 +1,33 @@
 @import "tailwindcss";
 
-/* Colour tokens. Components use these by role (bg-surface, text-muted…),
-   so light/dark values are swapped in one place. */
+/* Colour tokens, taken from Explore Learning's own site (Dec 2026). Components use
+   these by role (bg-surface, text-muted…), so light/dark values are swapped in one place. */
 :root {
-  --page: #f6f6f4;
-  --surface: #fcfcfb;
-  --line: #e4e3df;
-  --ink: #0b0b0b;
-  --muted: #52514e;
-  --series: #2a78d6; /* bar colour */
-  --track: #eeede9; /* empty part of a bar row */
-  --active: #1f7a3f;
+  --page: #fbfaf8; /* warm off-white page */
+  --surface: #ffffff;
+  --line: #e7e9ec;
+  --ink: #21313c; /* Explore Learning navy */
+  --muted: #5b6b76;
+  --series: #005af5; /* Explore Learning blue: bars, links */
+  --track: #ecf6ff; /* pale blue: empty part of a bar row, soft fills */
+  --active: #00a870; /* live status */
+  --mint: #00db92; /* Explore Learning button green */
+  --pink: #ff5876; /* Explore Learning offer banner */
+  --navy: #21313c; /* header band (stays navy in dark mode) */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #111110;
-    --surface: #1a1a19;
-    --line: #2e2e2c;
-    --ink: #f0efec;
-    --muted: #c3c2b7;
-    --series: #3987e5;
-    --track: #242422;
-    --active: #5fc27e;
+    --page: #121b22;
+    --surface: #1a252e;
+    --line: #2b3944;
+    --ink: #eef2f5;
+    --muted: #a9b6bf;
+    --series: #5b9bff;
+    --track: #223240;
+    --active: #2fd59b;
+    --navy: #0d151b;
   }
 }
 
@@ -36,7 +40,10 @@
   --color-series: var(--series);
   --color-track: var(--track);
   --color-active: var(--active);
-  --font-sans: var(--font-geist-sans);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-mulish);
 }
 
 body {

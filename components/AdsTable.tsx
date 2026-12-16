@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { adLibraryUrl, capitalize } from "@/lib/analysis";
 import type { Ad } from "@/lib/types";
 import { AdThumb } from "./AdThumb";
+import { useShowMore } from "./ShowMore";
 
 type SortDir = "desc" | "asc";
 
@@ -31,7 +32,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-md border border-line bg-surface px-2 py-1.5 text-sm text-ink"
+        className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink focus:border-series focus:outline-none"
       >
         <option value={ALL}>All</option>
         {values.map((v) => (
@@ -59,6 +60,9 @@ export function AdsTable({ ads }: { ads: Ad[] }) {
         sortDir === "desc" ? b.daysRunning - a.daysRunning : a.daysRunning - b.daysRunning,
       );
   }, [ads, format, angle, status, sortDir]);
+
+  // Long lists start short; filters reset nothing, so "Show more" carries on from where you were.
+  const { shown, controls } = useShowMore(rows.length, 20, 25);
 
   // Reach is only published for EU-delivered Meta ads; hide the column when we have none.
   const showReach = ads.some((ad) => ad.euTotalReach > 0);
@@ -108,13 +112,13 @@ export function AdsTable({ ads }: { ads: Ad[] }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((ad) => (
+            {rows.slice(0, shown).map((ad) => (
               <tr key={ad.id} className="border-b border-line last:border-0 align-top">
                 <td className="max-w-md py-3 pl-4 pr-3 sm:pl-0">
                   <div className="flex gap-3">
                     <AdThumb ad={ad} sizes="56px" showBadge={false} className="aspect-[4/5] w-14 shrink-0" />
                     <div className="min-w-0">
-                      {ad.headline && <p className="font-medium">{ad.headline}</p>}
+                      {ad.headline && <p className="font-bold">{ad.headline}</p>}
                       <p className="mt-0.5 line-clamp-2 text-muted">{ad.primaryText}</p>
                       <p className="mt-1 text-xs text-muted">
                         {[ad.partner && `Partnership via ${ad.partner}`, ad.id, ad.cta, `launched ${ad.launchDate}`]
@@ -142,10 +146,12 @@ export function AdsTable({ ads }: { ads: Ad[] }) {
                 <td className="px-3 py-3">
                   <span className="inline-flex items-center gap-1.5">
                     <span
-                      aria-hidden
-                      className={`size-2 rounded-full ${ad.status === "Active" ? "bg-active" : "bg-line"}`}
-                    />
-                    {ad.status}
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                        ad.status === "Active" ? "bg-active/15 text-active" : "bg-track text-muted"
+                      }`}
+                    >
+                      {ad.status === "Active" ? "Live" : "Inactive"}
+                    </span>
                   </span>
                 </td>
                 <td className="px-3 py-3 text-right tabular-nums">{ad.daysRunning}</td>
@@ -167,6 +173,7 @@ export function AdsTable({ ads }: { ads: Ad[] }) {
           </tbody>
         </table>
       </div>
+      {controls}
     </div>
   );
 }

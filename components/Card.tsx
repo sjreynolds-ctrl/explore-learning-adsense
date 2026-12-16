@@ -1,4 +1,4 @@
-// A plain white panel with an optional title, used for every section.
+// A white panel with an optional title, used for every section.
 export function Card({
   title,
   subtitle,
@@ -11,8 +11,8 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={`rounded-xl border border-line bg-surface p-4 sm:p-5 ${className}`}>
-      {title && <h2 className="text-base font-semibold">{title}</h2>}
+    <section className={`rounded-2xl border border-line bg-surface p-4 shadow-[0_1px_2px_rgba(33,49,60,0.04)] sm:p-6 ${className}`}>
+      {title && <h2 className="text-lg font-extrabold tracking-tight">{title}</h2>}
       {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
       <div className={title || subtitle ? "mt-4" : ""}>{children}</div>
     </section>

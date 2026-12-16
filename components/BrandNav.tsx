@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { COMPETITOR_GROUPS, HOME_BRAND, REVIEW_TABS } from "@/lib/reviews";
 import type { Brand, Comparison, Split } from "@/lib/types";
+import { BrandLogo } from "./BrandLogo";
 
 const ALL = "__all__";
 const STORE = { collapsed: "nav.collapsed", hidden: "nav.hidden" };
@@ -71,25 +72,33 @@ function Pill({
   href,
   onClick,
   muted = false,
+  logo,
 }: {
   label: string;
   active: boolean;
   href?: string;
   onClick?: () => void;
   muted?: boolean;
+  logo?: string; // advertiser whose logo sits before the label
 }) {
-  const className = `rounded-full border px-3 py-1 text-sm ${
+  const className = `inline-flex items-center gap-1.5 rounded-full border py-1 text-sm font-semibold transition ${logo ? "pl-1 pr-3" : "px-3"} ${
     active
-      ? "border-ink bg-ink text-surface"
-      : `border-line bg-surface hover:border-ink ${muted ? "text-muted line-through" : "text-ink"}`
+      ? "border-series bg-series text-white shadow-sm"
+      : `border-line bg-surface hover:border-series hover:text-series ${muted ? "text-muted line-through" : "text-ink"}`
   }`;
+  const content = (
+    <>
+      {logo && <BrandLogo advertiser={logo} size={20} className="rounded-full ring-0" />}
+      {label}
+    </>
+  );
   return href ? (
     <Link href={href} aria-current={active ? "page" : undefined} className={className}>
-      {label}
+      {content}
     </Link>
   ) : (
     <button type="button" onClick={onClick} aria-pressed={active} className={className}>
-      {label}
+      {content}
     </button>
   );
 }
@@ -192,6 +201,7 @@ export function BrandNav({
               <Pill
                 key={g.advertiser}
                 label={g.advertiser}
+                logo={g.advertiser}
                 active={false}
                 muted={hidden.includes(g.advertiser)}
                 onClick={() => toggleHidden(g.advertiser)}
@@ -205,6 +215,7 @@ export function BrandNav({
               <Pill
                 key={g.advertiser}
                 label={g.advertiser}
+                logo={g.advertiser}
                 active={selected === g.advertiser}
                 onClick={() => setSelected(g.advertiser)}
               />
